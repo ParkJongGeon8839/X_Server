@@ -2,13 +2,12 @@ import express from "express";
 import * as authRepository from "../data/auth.mjs";
 import * as bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-
-const secretkey = "abcdefghijklmnopqrstuvwxyz1234567890!@#$%^&*()";
-const bcryptSaltRounts = 10;
-const jwtExpiresInDays = "2d";
+import { config } from "../config.mjs";
 
 async function createJwtToken(id) {
-  return jwt.sign({ id }, secretkey, { expiresIn: jwtExpiresInDays });
+  return jwt.sign({ id }, config.jwt.secretKey, {
+    expiresIn: config.jwt.expiresInSec,
+  });
 }
 
 // 회원가입
@@ -20,7 +19,7 @@ export async function signup(req, res, next) {
   if (found) {
     return res.status(409).json({ message: `${userid}이 이미 있습니다` });
   }
-  const hashed = bcrypt.hashSync(password, bcryptSaltRounts);
+  const hashed = bcrypt.hashSync(password, config.bcrypt.saltRounds);
   // const user = await authRepository.createUser(userid, password, name, email);
   // 기존거는 암호화가 아니기때문에 그래서 hashed 암호화로 저장함
   const user = await authRepository.createUser(userid, hashed, name, email);

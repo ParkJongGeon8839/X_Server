@@ -3,6 +3,7 @@ import * as authRepository from "../data/auth.mjs";
 import { config } from "../config.mjs";
 
 const AUTH_ERROR = { message: "인증 에러" };
+
 export const isAuth = async (req, res, next) => {
   const authHeader = req.get("Authorization");
   console.log(authHeader);
@@ -20,14 +21,14 @@ export const isAuth = async (req, res, next) => {
       return res.status(401).json(AUTH_ERROR);
     }
     console.log(decoded, "아이디: ", decoded.id);
-    const user = await authRepository.findById(decoded.id);
+    const user = await authRepository.findById(decoded.idx);
     if (!user) {
       console.log("아이디가 존재 하지 않습니다!!!!");
       return res.status(401).json(AUTH_ERROR);
     }
-    console.log("user.id : ", user.id);
+    console.log("user.id : ", user.idx);
     console.log("user.userid: ", user.userid);
-    req.userid = user.userid;
+    req.idx = user.idx;
     next();
   });
 };

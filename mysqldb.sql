@@ -11,6 +11,9 @@ create table users(
 
 select * from users;
 
+drop table users;
+drop table posts;
+
 create table posts(
 	id int auto_increment primary key,
     useridx int not null,

@@ -24,4 +24,11 @@ export const config = {
   host: {
     port: parseInt(required("HOST_PORT", 9090)), // 값이 있으면 그값을 넣고 값이 없으면 9090을 넣어줌
   },
+  db: {
+    host: required("DB_HOST"),
+    user: required("DB_USER"),
+    password: required("DB_PASSWORD"),
+    database: required("DB_DATABASE"),
+    port: required("DB_PORT"),
+  },
 };

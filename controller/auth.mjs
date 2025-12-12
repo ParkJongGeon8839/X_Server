@@ -29,9 +29,10 @@ export async function signup(req, res, next) {
     email,
     url,
   });
-  const token = await createJwtToken(user.id);
+
+  const token = await createJwtToken(user);
   console.log(token);
-  res.status(201).json({ token, user });
+  res.status(201).json({ token, userid });
 }
 
 // 로그인
@@ -47,7 +48,7 @@ export async function login(req, res, next) {
   }
 
   const token = await createJwtToken(user.id);
-  res.status(200).json({ token, user });
+  res.status(200).json({ token, userid });
 }
 
 export async function me(req, res, next) {
